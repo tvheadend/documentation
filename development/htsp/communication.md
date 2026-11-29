@@ -30,6 +30,7 @@ seq              int  optional   Sequence number. Same as in the request.
 error            str  optional   If present an error has occurred and the text describes the error.
 noaccess         int  optional   If present and set to '1' the user is prohibited from invoking the method due to 
                                  access restrictions. 
+tlsrequired      int  optional   If present and set to '1' the server requires an encrypted connection; see 'startTLS'.
 ```
 
 ### Streaming Communication
