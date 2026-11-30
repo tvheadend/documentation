@@ -26,6 +26,8 @@ Set the 'serieslinkUri' property to "ddprogid://xmltv/SH00012345.0000". No addit
 
 Set the 'episodeUri' property to "ddprogid://xmltv/EP00012345.0001". Set the 'serieslinkUri' property to "ddprogid://xmltv/EP00012345". Set the 'episodeNumber' property to 1. Set the 'episodeOnscreen' property to "e01".
 
+**Note:** The number after the dot is part of the programme ID, not a real episode number. It only sets the 'episodeNumber' property when no other 'episode-num' tag provides one. If an 'xmltv\_ns' tag sets an episode number, that number is used regardless of the sequence of the 'episode-num' tags.
+
 ```xml
 <episode-num system="xmltv_ns">1/16.3/25.1/2</episode-num>
 ```
