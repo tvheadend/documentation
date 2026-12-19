@@ -10,7 +10,7 @@
 * [Requirements](installation/requirements.md)
 * [Tuners](installation/tuners.md)
 * [Linux](installation/linux.md)
-* [Virtualisation - Proxmox](installation/virtualisation-proxmox.md)
+* [Proxmox](installation/virtualisation-proxmox.md)
 * [Docker](installation/docker.md)
 * [NAS](installation/nas.md)
 * [Android](installation/android.md)
