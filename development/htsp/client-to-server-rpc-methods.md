@@ -37,8 +37,32 @@ v4l                Analogue TV available
 linuxdvb           Linux DVB API available
 imagecache         Image caching available
 timeshift          Timeshifting available (Added in version 9).
+tlsoptional        Encryption is available, see startTLS. Only sent while the connection is not encrypted.
+tlsrequired        Encryption is required, see startTLS. Sent instead of tlsoptional, only while the connection is not encrypted.
 ```
 {% endcode %}
+
+### startTLS
+
+Switches the connection to TLS. Encryption is off by default and must be enabled on the server; it uses the same port as unencrypted HTSP. The client should send it only if 'tlsoptional' or 'tlsrequired' is in the 'servercapability' of the 'hello' reply, and before any other request that needs credentials, since these would otherwise be sent unencrypted.
+
+The server replies in plain text and then sends nothing until the client starts the TLS handshake (TLS 1.2 or newer) on the same connection. All further messages in both directions are encrypted. Do not send 'username' or 'digest' with this method.
+
+The request fails with an error if the connection is already encrypted, if encryption is not enabled or has no usable certificate, or if asynchronous metadata, a subscription or a file is already active.
+
+If 'tlsrequired' is in the 'servercapability', the server answers every request other than 'hello' and 'startTLS' with an error and 'noaccess' and 'tlsrequired' set to 1 until the connection is encrypted.
+
+Request message fields:<br>
+
+```
+None
+```
+
+Reply message fields:<br>
+
+```
+None
+```
 
 ### authenticate
 
